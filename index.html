@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>explore negros oriental</title>
+    <!-- Font Awesome for subtle icons (optional, but adds to the button style) -->
+     <link rel="stylesheet" href="indexstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="poster">
+        <!-- video background (silent, loop, muted, autoplay) -->
+        <video class="poster-video" autoplay muted loop playsinline controls poster="https://via.placeholder.com/1100x700/1a3b2a?text=Negros+Oriental">
+            <!-- two video sources for compatibility — using beautiful nature stock videos that match green aesthetic.
+                 If you need absolute fallback, we include a short scenic loop with creative common license attributes. 
+                 These videos are from coverr.co (free for any use) or pexels. In case of network block, fallback poster works. -->
+            <source src="https://videos.coverr.co/videos/coverr-palm-trees-in-the-wind-1584?autoplay=1&muted=1&loop=1&playlist=1" type="video/mp4">
+            <source src="https://videos.coverr.co/videos/coverr-green-rice-field-9738?autoplay=1&muted=1&loop=1" type="video/mp4">
+            <source src="neg.mp4" type="video/mp4">
+            <!-- second video: rice terraces green -->
+            <source src="neg.mp4" type="video/mp4">
+            Your browser does not support the video tag. 
+            (but background will remain green)
+        </video>
+        <div class="overlay"></div> <!-- semi-transparent green layer -->
+
+        <div class="content">
+            <!-- main heading with lines for animation -->
+            <h1 class="main-title">
+                <span class="line1">welcome</span>
+                <span class="line2">negros oriental</span>
+            </h1>
+
+            <!-- aesthetic descriptive text with green style -->
+            <div class="tagline">
+                <i class="fas fa-leaf" style="margin-right: 10px; color: #b6ffa2;"></i>
+                City of Gentle People
+                <i class="fas fa-feather" style="margin-left: 10px; color: #b6ffa2;"></i>
+            </div>
+
+            <!-- NAVIGATION MENU with 5 featured sections -->
+            <nav class="nav-menu">
+                <!-- HOME -->
+                <a href="home.html" class="nav-item" title="go to home">
+                    <i class="fas fa-home nav-item-icon"></i>
+                    <div class="nav-item-title">Home</div>
+                    <div class="nav-item-desc">Discover the gateway to paradise</div>
+                </a>
+
+                <!-- ABOUT US -->
+                <a href="aboutus.html" class="nav-item" title="explore about us">
+                    <i class="fas fa-info-circle nav-item-icon"></i>
+                    <div class="nav-item-title">About Us</div>
+                    <div class="nav-item-desc">Island culture & history</div>
+                </a>
+
+                <!-- DESTINATIONS -->
+                <a href="destination.html" class="nav-item" title="explore places">
+                    <i class="fas fa-map-location-dot nav-item-icon"></i>
+                    <div class="nav-item-title">Destinations</div>
+                    <div class="nav-item-desc">Apo Island, Twin Lakes & more</div>
+                </a>
+
+                <!-- SERVICES -->
+                <a href="services.html" class="nav-item" title="explore services">
+                    <i class="fas fa-concierge-bell nav-item-icon"></i>
+                    <div class="nav-item-title">Services</div>
+                    <div class="nav-item-desc">Tours, stays & activities</div>
+                </a>
+
+                <!-- CONTACT -->
+                <a href="contact.html" class="nav-item" title="contact us">
+                    <i class="fas fa-envelope nav-item-icon"></i>
+                    <div class="nav-item-title">Contact</div>
+                    <div class="nav-item-desc">Connect with our team</div>
+                </a>
+            </nav>
+
+            <!-- small detail to reinforce place -->
+            <div class="location-hint">
+                <i class="fas fa-map-pin"></i> Dumaguete · Apo island · Valencia · Manjuyod
+            </div>
+        </div>
+    </div>
+
+    <!-- Load external JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

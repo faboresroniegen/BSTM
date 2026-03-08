@@ -1,0 +1,296 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+/* CONTACT PAGE STYLES */
+.contact-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px 20px; /* extra top padding for header */
+    transition: all 0.5s ease;
+    overflow: hidden;
+    box-shadow: inset 0 0 100px rgba(0, 100, 0, 0.3), inset 0 0 200px rgba(0, 150, 0, 0.2);
+}
+
+.contact-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("ansok.jpg") no-repeat center center;
+    background-size: cover;
+    z-index: -1;
+    animation: zoomInOut 10s ease-in-out infinite;
+    filter: blur(0.5);
+}
+
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.56);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.contact-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* center title */
+    padding: 0.5rem 1rem;
+    background: rgba(41, 46, 22, 0.4);
+    border-radius: 8px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.contact-header .back-btn {
+    position: absolute;
+    left: 20px;
+    /* inherit base button styles from global .back-btn */
+    background: #3dc02b;
+    color: #000;
+    padding: 8px 20px;
+    font-size: 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 #d89e20;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-header .back-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    background: #ffdd6a;
+    box-shadow: 0 6px 0 #ecebe9;
+}
+
+.contact-title {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+    transition: all 0.3s ease;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: inset 15px -6px 1px rgb(229 22 175 / 35%);
+    text-align: center;
+    width: 320px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    animation: fadeScale 0.6s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 3px solid #6d1f74;
+    transition: all 0.3s ease;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1);
+    border-color: #af307a;
+    box-shadow: 0 0 20px rgba(112, 41, 114, 0.5);
+}
+
+.profile-name {
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+    color: #1a3b2a;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px #808d93, -1px 0 #cdd2d5, -1px 2px #808d93, -2px 1px #cdd2d5, -2px 3px #808d93, -3px 2px #cdd2d5, -3px 4px #808d93, -4px 3px #cdd2d5, -4px 5px #808d93, -5px 4px #cdd2d5, -5px 6px #808d93, -6px 5px #cdd2d5, -6px 7px #808d93, -7px 6px #cdd2d5, -7px 8px #808d93, -8px 7px #cdd2d5, -40px -40px 7px rgba(206,89,55,0);
+color: #202c2d;
+}
+
+.profile-phone {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.more-info {
+    opacity: 1;
+    text-align: left;
+    margin-bottom: 1.5rem;
+    transition: all 0.5s ease;
+    text-shadow: 11px 12px 10px rgba(206, 89, 55, 0), 0px 0px 5px #aba8a8, -40px -40px 10px rgba(194, 212, 146, 0);
+    color: #000000;
+    background: #ffd1ec;
+}
+
+.more-info p {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+}
+
+.more-info p:first-child {
+    font-style: italic;
+    color: #555;
+}
+
+.showmore-btn {
+    margin-top: 1rem;
+    padding: 12px 24px;
+    border: none;
+    background: linear-gradient(145deg, #d7e2dc, #67cf96);
+    color: rgb(41, 43, 37);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(96, 47, 109, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.showmore-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(200, 119, 207, 0.877), transparent);
+    transition: left 0.5s ease;
+}
+
+.showmore-btn:hover::before {
+    left: 100%;
+}
+
+.showmore-btn:hover {
+    background: linear-gradient(145deg, #b99fb6, #ac649c, #3e8e5a);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(26, 59, 42, 0.5);
+    animation: colorShift 0.6s ease-in-out;
+}
+
+@keyframes colorShift {
+    0% { background: linear-gradient(145deg, #1a3b2a, #0d2a1a); }
+    50% { background: linear-gradient(145deg, #3e8e5a, #2e5a3a); }
+    100% { background: linear-gradient(145deg, #2e5a3a, #1a3b2a, #3e8e5a); }
+}
+
+.showmore-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(62, 142, 90, 0.5);
+    animation: focusPulse 1s ease-in-out infinite;
+}
+
+@keyframes focusPulse {
+    0% { box-shadow: 0 0 0 3px rgba(62, 142, 90, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(62, 142, 90, 0.3); }
+    100% { box-shadow: 0 0 0 3px rgba(62, 142, 90, 0.5); }
+}
+
+/* responsive for contact card */
+@media (max-width: 768px) {
+    .contact-container {
+        padding: 100px 15px 20px;
+    }
+    .contact-header {
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        padding: 0.4rem 0.8rem;
+    }
+    .contact-header .back-btn {
+        left: 15px;
+        padding: 6px 16px;
+        font-size: 14px;
+    }
+    .contact-title {
+        font-size: 1.3rem;
+    }
+    .profile-card {
+        width: 90%;
+        max-width: 400px;
+        padding: 1.8rem;
+    }
+    .profile-name {
+        font-size: 1.6rem;
+    }
+    .profile-pic {
+        width: 110px;
+        height: 110px;
+    }
+    .more-info {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-container {
+        padding: 120px 10px 20px;
+    }
+    .contact-header {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 0.3rem 0.6rem;
+    }
+    .contact-header .back-btn {
+        left: 10px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+    .contact-title {
+        font-size: 1.1rem;
+    }
+    .profile-card {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    .profile-name {
+        font-size: 1.4rem;
+    }
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+    }
+    .profile-phone {
+        font-size: 0.9rem;
+    }
+    .more-info {
+        font-size: 0.85rem;
+    }
+    .showmore-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}

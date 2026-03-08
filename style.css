@@ -1,0 +1,216 @@
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background: url("land.jfif") no-repeat center center fixed;
+    background-size: cover;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-out, zoomPulse 4s ease-in-out infinite;
+    box-shadow: inset -20px -18px 15px 3px rgb(0 0 0 / 40%), inset 0 0 40px rgba(0, 0, 0, 0.5);
+    filter: blur(0.3px);
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    pointer-events: none;
+}
+
+/* FADE IN ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MORPH ANIMATION */
+@keyframes morph {
+    0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+}
+
+/* SLIDE IN ANIMATION */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* COLOR GLOW ANIMATION */
+@keyframes colorGlow {
+    0%, 100% {
+        color: white;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        color: #e3f0df;
+        text-shadow: 0 0 20px rgba(227, 240, 223, 0.8);
+    }
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+    align-self: flex-start;
+    background:#b6f442;
+    border:none;
+    padding:12px 30px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:18px;
+    box-shadow:0 5px 0 #17e903;
+    cursor:pointer;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.back-btn:hover{
+    transform: scale(1.05);
+    box-shadow: 0 7px 0 #ecebe9;
+}
+
+/* TITLE */
+
+.title{
+    font-size: 50px;
+    color: rgb(246, 208, 250);
+    text-align: left;
+    margin-bottom: 20px;
+    font-weight: 900;
+    animation: slideInLeft 0.8s ease-out 0.2s both, colorGlow 5s ease-in-out infinite;
+    transition: all 0.4s ease;
+    text-shadow: 2px 2px 0px #FFFFFF, 5px 4px 0px rgba(0,0,0,0.15);
+}
+
+.title:hover {
+    color: #f5d0f7;
+    transform: scale(1.05);
+}
+
+/* MAIN GRID */
+
+.main-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+/* TEXT SECTION */
+
+.text-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: slideInLeft 0.8s ease-out 0.4s both;
+}
+
+/* IMAGE SECTION */
+
+.image-section{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    animation: slideInRight 0.8s ease-out 0.5s both;
+}
+
+/* PROMO BOX */
+
+.promo-box{
+    padding: 40px;
+    background: rgba(109, 88, 156, 0.85);
+    color: white;
+    border-radius: 40px;
+    font-size: 26px;
+    transition: all 0.4s ease;
+    animation: morph 6s ease-in-out infinite;
+}
+
+.promo-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.promo-box h2{
+    margin-top: 0;
+}
+
+/* IMAGES */
+
+.img{
+    width: 338px;
+    height: 456px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 8px solid white;
+    transition: all 0.4s ease;
+    animation: slideInRight 0.8s ease-out 0.6s both;
+}
+
+.img:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* ZOOM PULSE ANIMATION */
+@keyframes zoomPulse {
+    0%, 100% {
+        background-size: cover;
+        filter: brightness(1);
+    }
+    50% {
+        background-size: 110% auto;
+        filter: brightness(0.95);
+    }
+}
